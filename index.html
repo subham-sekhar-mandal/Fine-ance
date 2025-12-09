@@ -1,485 +1,139 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>HelloPay — Simple, fast payments</title>
-  <meta name="description" content="HelloPay — clean, accessible payment UI demo built with only HTML & CSS." />
-  <style>
-    /* ------------------ Design tokens ------------------ */
-    :root{
-      --bg:#0f1724;
-      --card:#0b1220;
-      --muted:#9aa4b2;
-      --accent:#06b6d4;
-      --accent-2:#7c3aed;
-      --glass: rgba(255,255,255,0.04);
-      --radius:16px;
-      --max-width:1100px;
-      --gutter:24px;
-      --shadow: 0 8px 30px rgba(2,6,23,0.6);
-      --success:#10b981;
-    }
+    <meta charset="UTF-8">
+    <title>HelloPay - Simple Financial Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
 
-    /* ------------------ Reset & base ------------------ */
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent),
-                  linear-gradient(180deg, rgba(6,182,212,0.03), transparent 40%),
-                  var(--bg);
-      color:#e6eef6;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      padding:40px 20px;
-      display:flex;
-      align-items:flex-start;
-      justify-content:center;
-    }
-
-    /* ------------------ Layout ------------------ */
-    .page-container{
-      width:100%;
-      max-width:var(--max-width);
-      margin:0 auto;
-      display:grid;
-      grid-template-columns: 1fr 420px;
-      gap:32px;
-      align-items:start;
-    }
-
-    /* ------------------ Header ------------------ */
-    .site-header{
-      grid-column:1 / -1;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:16px;
-      margin-bottom:12px;
-    }
-    .brand-link{
-      display:flex;
-      gap:12px;
-      align-items:center;
-      text-decoration:none;
-      color:inherit
-    }
-    .brand-logo{
-      width:48px;
-      height:48px;
-      border-radius:12px;
-      background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      display:grid;
-      place-items:center;
-      font-weight:700;
-      color:#031018;
-      font-size:20px;
-      box-shadow:0 6px 18px rgba(7,12,20,0.6)}
-    
-    .brand-title{line-height:1}
-
-    .brand-title h1{
-      font-size:18px;
-      margin:0
-    }
-
-
-    .brand-title p{
-      margin:0;
-      font-size:12px;
-      color:var(--muted)
-    }
-
-    .primary-nav{
-      display:flex;
-      gap:12px;
-      align-items:center}
-
-
-
-    .primary-nav a{
-      color:var(--muted);
-      text-decoration:none;
-      font-size:14px;
-      padding:10px;
-      border-radius:10px}
-
-
-    .primary-nav a:hover{
-      color:#fff;
-      background:var(--glass)
-    }
-
-
-    .cta-button{
-      background:linear-gradient(90deg,var(--accent),var(--accent-2));
-      padding:10px 14px;
-      border-radius:10px;
-      color:#031018;
-      text-decoration:none;
-      font-weight:600;
-      box-shadow:0 8px 24px rgba(124,58,237,0.16)
-    }
-
-    /* ------------------ Main content ------------------ */
-    .main-content{
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
-      padding:28px;border-radius:var(--radius);box-shadow:var(--shadow);
-      border:1px solid rgba(255,255,255,0.02);
-    }
-
-    .hero-banner{
-      display:flex;align-items:flex-start;
-      gap:18px
-    }
-
-
-    .eyebrow{
-      font-size:12px;
-      color:var(--muted);
-      padding:6px 10px;
-      border-radius:999px;
-      background:rgba(255,255,255,0.02);
-      display:inline-block
-    }
-    .headline{
-      margin:8px 0 6px;
-      font-size:28px;
-      line-height:1.05
-    }
-
-    .subhead{
-      margin:0;
-      color:var(--muted);
-      font-size:15px
-    }
-
-    .cta-row{
-      margin-top:14px;
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap
-    }
-
-    /* ------------------ Features ------------------ */
-    .features-list{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:12px;
-      margin-top:18px
-    }
-
-
-    .feature-item{
-      background:linear-gradient(180deg, rgba(255,255,255,0.01),transparent);
-      padding:14px;
-      border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
-
-
-    .feature-item h3{
-      margin:0 0 6px;
-      font-size:14px
-    }
-    .feature-item p{
-      margin:0;
-      color:var(--muted);
-      font-size:13px
-    }
-
-    /* ------------------ Pricing ------------------ */
-    .pricing-section{
-      margin-top:18px
-    }
-
-
-    .pricing-grid{
-      display:flex;
-      gap:12px;margin-top:12px;
-      flex-wrap:wrap
-    }
-
-    .pricing-card{
-      background:var(--card);
-      padding:12px;
-      border-radius:12px;
-      border:1px solid rgba(255,255,255,0.02);
-      min-width:180px
-    }
-
-    .pricing-badge{
-      display:inline-block;
-      padding:6px 10px;
-      border-radius:999px;
-      background:rgba(255,255,255,0.02);
-      font-size:13px;
-      color:var(--muted)
-    }
-
-    /* ------------------ Sidebar / Checkout ------------------ */
-    .sidebar{
-      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
-      padding:20px;
-      border-radius:16px;
-      border:1px solid rgba(255,255,255,0.02);
-      box-shadow:var(--shadow);
-      position:sticky;
-      top:40px;
-      height:fit-content
-    }
-
-
-    .payment-panel{
-      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
-      padding:16px;
-      border-radius:12px
-    }
-
-
-    .panel-title{
-      display:flex;
-      align-items:center;
-      justify-content:space-between
-    }
-
-    .panel-title .label{
-      font-weight:700
-    }
-
-    .panel-note{
-      font-size:13px;
-      color:var(--muted)
-    }
-
-
-
-    .payment-form{
-      margin-top:12px
-    }
-    .form-row{
-      display:flex;
-      gap:10px
-    }
-
-    .form-field{
-      margin-top:10px
-    }
-
-    .form-label{
-      display:block;
-      font-size:13px;
-      margin-bottom:6px;
-      color:var(--muted)
-    }
-
-
-    .form-control{
-      width:100%;
-      padding:10px;
-      border-radius:10px;
-      border:1px solid rgba(255,255,255,0.04);
-      background:transparent;
-      color:inherit;
-      font-size:14px;
-      outline:none
-    }
-
-    .form-select{
-      appearance:none;
-      background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,0.4) 50%),linear-gradient(135deg,rgba(255,255,255,0.4) 50%,transparent 50%);
-      background-position:calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
-      background-size:5px 5px,5px 5px;
-      background-repeat:no-repeat
-    }
-
-
-    .amount-display{
-      font-size:20px;
-      font-weight:700;
-      margin:8px 0
-    }
-
-
-    .submit-button{
-      display:inline-block;
-      width:100%;text-align:center;
-      padding:12px;
-      border-radius:12px;
-      font-weight:700;
-      text-decoration:none;
-      background:linear-gradient(90deg,var(--accent),var(--accent-2));
-      color:#031018;
-      border:none;
-      cursor:pointer
-    }
-
-
-    .helper-text{
-      font-size:13px;
-      color:var(--muted);
-      margin-top:10px
-    }
-
-    /* ------------------ Footer ------------------ */
-    .site-footer{
-      grid-column:1 / -1;
-      margin-top:18px;
-      color:var(--muted);
-      font-size:13px
-    }
-
-    /* ------------------ Responsive ------------------ */
-    @media (max-width:980px){
-      .page-container{
-        grid-template-columns:1fr
-      }
-      .sidebar{
-        position:relative;
-        top:auto
-      }
-    }
-    @media (max-width:420px){
-      .headline{font-size:22px}
-
-      .features-list{
-        grid-template-columns:1fr
-      }
-
-    }
-
-    /* ------------------ Accessibility ------------------ */
-    a:focus, button:focus, input:focus, select:focus{outline:3px solid rgba(6,182,212,0.12);outline-offset:2px}
-  </style>
 </head>
 <body>
-  <div class="page-container" role="main">
 
-    <!-- Header: brand and navigation -->
-    <header class="site-header" aria-label="HelloPay header">
-      <a class="brand-link" href="#">
-        <div class="brand-logo" aria-hidden="true">HP</div>
-        <div class="brand-title">
-          <h1>HelloPay</h1>
-          <p>Fast • Friendly • Secure</p>
-        </div>
-      </a>
+    <!-- Header-->
+    <header>
+        <h1><i class="fa-notdog fa-solid fa-face-grin"></i>
+            HelloPay</h1>
 
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#support">Support</a>
-        <a class="cta-button" href="#checkout">Pay now</a>
-      </nav>
+
+        <p>Pay Kro Bindasss 
+            <i class="fa-regular fa-face-laugh-wink"></i>
+        </p>
     </header>
 
-    <!-- Main content area -->
-    <main class="main-content" id="main-content">
+    <!--kya click krne pe kya hoga-->
+    <nav>
+        <a href="#home"><i class="fa-solid fa-house"></i>
+            Home</a>
+        <a href="#features"><i class="fa-solid fa-gear"></i>
+            Features</a>
+        <a href="#how"><i class="fa-solid fa-briefcase"></i>
+            How It Works</a>
+        <a href="#about"><i class="fa-solid fa-circle-info"></i>
+            About</a>
+        <a href="#contact">
+            <i class="fa-solid fa-phone"></i>
+            Contact</a>
+    </nav>
 
-      <!-- Hero banner with intro and quick CTA -->
-      <section class="hero-banner" aria-labelledby="hero-heading">
-        <div class="hero-intro">
-          <div class="eyebrow">Trusted by startups & creators</div>
-          <h2 class="headline" id="hero-heading">Payments that just work — beautiful, simple, private.</h2>
-          
+    <!-- Main content wala part -->
+    <div class="container">
 
-          <div class="cta-row">
-            <a class="cta-button" href="#checkout">Get started</a>
-            <a class="pricing-badge" href="#pricing">See pricing</a>
-          </div>
-        </div>
+        <!-- Basic info wala part -->
+        <section id="home" class="hero">
+            <h1 class="Welcome">Welcome to HelloPay</h1>
+            <p class="Tag-line">
+                A Way To Pay In Style
+            </p>
+            <a href="#contact" class="hero-button">Get Started</a>
+        </section>
 
-        <!-- Compact checkout preview -->
-        <aside class="checkout-preview" aria-hidden="true" style="margin-left:auto;min-width:210px">
-          <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)">
-            <div class="helper-text">Demo balance</div>
-            <div class="amount-display">₹ 4,599.00</div>
-            <div class="helper-text">Account: <strong>AC-****-1234</strong></div>
-          </div>
-        </aside>
-      </section>
+        <!-- Features wala part-->
+        <section id="features" class="features">
+            <h2>Features</h2>
+            <ul class="feature-list">
+                <li>Send money to friends and family quickly.</li>
+                <li>Track your basic transactions in one place.</li>
+                <li>Secure login and encrypted data </li>
+                <li>Simple design for all types of users.</li>
+            </ul>
 
-      <!-- Features list -->
-      <section id="features" class="features-list" aria-label="Key features">
-        <article class="feature-item">
-          <h3>One‑page checkout</h3>
-          <p>Collect payment details and confirmation </p>
-        </article>
+            <div class="cards">
+                <div class="card">
+                    <h3>Fast Payments</h3>
+                    <p>Transfer money in just a few simple steps.</p>
+                </div>
+                <div class="card">
+                    <h3>Secure</h3>
+                    <p>Your data stays private and protected.</p>
+                </div>
+                <div class="card">
+                    <h3>User Friendly</h3>
+                    <p>Clean and easy-to-understand interface.</p>
+                </div>
+            </div>
+        </section>
 
-        <article class="feature-item">
-          <h3>Privacy‑first</h3>
-          <p>No trackers</p>
-        </article>
+        <!-- How It Works Section -->
+        <section id="how" class="how-it-works">
+            <h2>How It Works</h2>
+            <ol>
+                <li>Create your HelloPay account</li>
+                <li>Add your basic payment details</li>
+                <li>Choose a person to send money</li>
+                <li>Confirm the amount and submit</li>
+            </ol>
+        </section>
 
-       <!-- Pricing section -->
-      <section id="pricing" class="pricing-section">
-        <h3 style="margin:0 0 8px">Pricing</h3>
-    
+        <!-- About Section -->
+        <section id="about" class="about">
+            <h2>About HelloPay</h2>
+            <p>
+                HelloPay is a platform designed to make sending and receiving money simple and hassle-free. Our mission is to provide a secure and user-friendly experience for all your basic financial transactions.
+            </p>
+        </section>
 
-        <div class="pricing-grid">
-          <div class="pricing-card">
-            <div class="pricing-badge">Starter</div>
-            <div style="font-size:18px;font-weight:700;margin-top:6px">Free</div>
-          </div>
+                <!-- Balance Section -->
+    <section id="balance" class="balance-box">
+        <h2>Your Balance</h2>
+        <p class="balance-amount">₹ 5,000.00</p>
+    </section>
 
-          <div class="pricing-card">
-            <div class="pricing-badge">Pro</div>
-            <div style="font-size:18px;font-weight:700;margin-top:6px">₹299 / mo</div>
-          </div>
-        </div>
-      </section>
+    <!-- Pay Button Section -->
+    <section id="pay" style="text-align:center; margin-top:20px;">
+        <h2>Make Your Payment With Styyyyle</h2>
+        <p>Click the button below to make a simple payment.</p>
+        <a class="pay-button" href="#">Pay Now</a>
+    </section>
 
-      <footer class="site-footer">Built with ❤️ — HelloPay By Subham Sekhar Mandal</footer>
-    </main>
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <h2>Contact Us</h2>
+            <p>Have questions about HelloPay? Send us a message.</p>
 
-    <!-- Sidebar with payment form -->
-    <aside class="sidebar" id="checkout" aria-labelledby="checkout-title">
-      <section class="payment-panel" aria-label="Payment panel">
-        <div class="panel-title">
-          <div class="label">Make a payment</div>
-          <div class="panel-note">Secure • Encrypted</div>
-        </div>
+            <!-- Simple contact form (no JavaScript, only HTML) -->
+            <form>
+                <label for="name">Full Name</label>
+                <input id="name" type="text" placeholder="Enter your name">
 
-        <!-- Payment form: mailto used for demo; replace action with a real endpoint in production -->
-        <form class="payment-form" id="payment-form" action="mailto:payments@example.com" method="get" enctype="text/plain" aria-label="Payment form">
+                <label for="email">Email Address</label>
+                <input id="email" type="email" placeholder="Enter your email">
 
-          <div class="form-field">
-            <label class="form-label" for="payer-name">Name</label>
-            <input class="form-control" id="payer-name" name="name" type="text" placeholder="Full name" required />
-          </div>
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Write your message here"></textarea>
 
-          <div class="form-field">
-            <label class="form-label" for="payer-email">Email</label>
-            <input class="form-control" id="payer-email" name="email" type="email" placeholder="you@domain.com" required />
-          </div>
+                <input type="submit" value="Send Message">
+            </form>
+        </section>
+    </div>
 
-          <div class="form-field">
-            <label class="form-label" for="payment-amount">Amount (INR)</label>
-            <input class="form-control" id="payment-amount" name="amount" type="text" inputmode="numeric" placeholder="4599" required />
-          </div>
+    <!-- Footer -->
+    <footer>
+       Made with ❤️🤗 by Subham Sekhar Mandal
+    </footer>
 
-          <div class="form-field">
-            <label class="form-label" for="payment-method">Payment method</label>
-            <select class="form-control form-select" id="payment-method" name="method">
-              <option>UPI</option>
-              <option>Card</option>
-              <option>Netbanking</option>
-            </select>
-          </div>
 
-          <div class="form-field" style="margin-top:14px">
-            <button class="submit-button" type="submit">Pay ₹ <span>4599</span></button>
-          </div>
 
-          
 
-        <div class="support-info" style="margin-top:16px;font-size:13px;color:var(--muted)">
-          <strong id="support">Need help?</strong>
-          <p style="margin:8px 0 0">Email <a class="brand-link" href="mailto:support@hellopay.example">support@hellopay.example</a></p>
-        </div>
-      </section>
-    </aside>
-
-  </div>
 </body>
 </html>
